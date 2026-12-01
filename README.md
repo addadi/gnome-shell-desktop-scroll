@@ -136,19 +136,17 @@ GNOME Shell imports extension modules exactly once per session (GJS caches them
 by URL), and it only scans the extensions directory at login. So:
 
 - **First load of a new UUID** without logging out: open Looking Glass
-  (Alt+F2 → `lg`), Evaluator tab, and run:
+  (Alt+F2 → `lg`), Evaluator tab, paste this **single line** and press Enter
+  (Looking Glass splits input on `;` and `return`s the last segment, so keep it
+  one line; drop the leading `disableExtension(...)` segment if you have no
+  other desktop scroller to turn off):
 
   ```js
-  (() => {
-      const uuid = 'desktop-scroll@addadi';
-      const m = Main.extensionManager;
-      if (!m.lookup(uuid)) {
-          const dir = Gio.File.new_for_path(`${GLib.get_home_dir()}/.local/share/gnome-shell/extensions/${uuid}`);
-          m.loadExtension(m.createExtensionObject(uuid, dir, 2 /* PER_USER */));
-      }
-      return m.enableExtension(uuid);
-  })()
+  Main.extensionManager.disableExtension('desktop-scroller@brorlandi'); ((m, u, d) => (!m.lookup(u) && m.loadExtension(m.createExtensionObject(u, d, 2)), m.enableExtension(u)))(Main.extensionManager, 'desktop-scroll@addadi', Gio.File.new_for_path(GLib.get_home_dir() + '/.local/share/gnome-shell/extensions/desktop-scroll@addadi'))
   ```
+
+  It returns `true` once the UUID is registered; the extension enables itself as
+  soon as the module has loaded.
 
 - **After changing code**: log out and back in (Wayland has no shell restart).
   Then check `make log` for errors, and run `tools/measure.sh`.
