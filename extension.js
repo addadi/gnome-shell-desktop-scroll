@@ -1,5 +1,9 @@
 // Desktop Scroll — switch workspaces by scrolling on the desktop background.
 //
+// Inspired by Desktop Scroller (2011–2021) by Marcos Diaz, Arnaud Bonatti,
+// Bruno Orlandi and Thomas Wendt:
+// https://github.com/BrOrlandi/Desktop-Scroller-GNOME-Extension
+//
 // Copyright (C) 2026 Guy Addadi
 // SPDX-License-Identifier: GPL-3.0-or-later
 //

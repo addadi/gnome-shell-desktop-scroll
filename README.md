@@ -7,11 +7,25 @@ Targets **GNOME Shell 51** and later. No compatibility code for older releases.
 
 ## Why
 
-The classic "Desktop Scroller" extension is dormant (last release 2021, declares
-support up to GNOME 41) and breaks on GNOME 48+, which changed the signature of
-the workspace-switcher function it calls. extensions.gnome.org has no
-desktop-background scroller for current GNOME at all — only panel scrollers.
-So here is a small one written against the current API.
+The classic [Desktop Scroller](https://github.com/BrOrlandi/Desktop-Scroller-GNOME-Extension)
+extension is dormant (last release 2021, declares support up to GNOME 41) and
+breaks on GNOME 48+, which changed the signature of the workspace-switcher
+function it calls. extensions.gnome.org has no desktop-background scroller for
+current GNOME at all — only panel scrollers. So here is a small one written
+against the current API.
+
+## Credits
+
+Desktop Scroll is inspired by **Desktop Scroller** — the GNOME 2-style "scroll
+on the desktop to switch workspaces" extension that has existed since 2011 —
+by Marcos Diaz, Arnaud Bonatti, Bruno Orlandi and Thomas Wendt
+([GitHub](https://github.com/BrOrlandi/Desktop-Scroller-GNOME-Extension) ·
+[extensions.gnome.org](https://extensions.gnome.org/extension/561/desktop-scroller-all-sides-for-gnome-36/),
+GPL-3.0). It served me well for years.
+
+The code here is written from scratch for GNOME 51 and takes no code from
+Desktop Scroller, but the idea — and the technique of attaching to each
+monitor's background actor — are its legacy. Thank you.
 
 ## Features
 
