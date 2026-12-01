@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="desktop-scroll">
+  <schema id="org.gnome.shell.extensions.desktop-scroll"
+          path="/org/gnome/shell/extensions/desktop-scroll/">
+
+    <key name="wrap-around" type="b">
+      <default>true</default>
+      <summary>Wrap around at the first and last workspace</summary>
+      <description>
+        Scrolling down on the last workspace switches to the first one, and
+        scrolling up on the first workspace switches to the last one.
+      </description>
+    </key>
+
+    <key name="min-interval-ms" type="i">
+      <range min="0" max="5000"/>
+      <default>150</default>
+      <summary>Minimum time between two switches (milliseconds)</summary>
+      <description>
+        Scroll events arriving sooner than this after a switch are ignored.
+        This keeps a fast or free-spinning wheel from firing a burst of
+        workspace-switch animations. Set to 0 to disable.
+      </description>
+    </key>
+
+    <key name="debug" type="b">
+      <default>false</default>
+      <summary>Log every switch with timing information</summary>
+      <description>
+        Writes one journal line per workspace switch with the handling time in
+        microseconds and the number of throttled scroll events. View with
+        `journalctl --user -b --grep desktop-scroll`.
+      </description>
+    </key>
+
+  </schema>
+</schemalist>

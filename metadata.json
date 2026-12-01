@@ -1,0 +1,12 @@
+{
+    "name": "Desktop Scroll",
+    "description": "Switch workspaces by scrolling on the desktop background, with optional wrap-around.",
+    "uuid": "desktop-scroll@addadi",
+    "version": 1,
+    "shell-version": [
+        "51"
+    ],
+    "settings-schema": "org.gnome.shell.extensions.desktop-scroll",
+    "url": "https://github.com/addadi/gnome-shell-desktop-scroll",
+    "license": "GPL-3.0-or-later"
+}
